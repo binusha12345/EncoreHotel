@@ -1,0 +1,183 @@
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Hotel Color Palette */
+    --background: 30 10% 6%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 15% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 15% 8%;
+    --popover-foreground: 40 20% 95%;
+
+    /* Rich gold/amber primary */
+    --primary: 38 80% 50%;
+    --primary-foreground: 30 10% 6%;
+
+    /* Warm cream secondary */
+    --secondary: 35 25% 85%;
+    --secondary-foreground: 30 10% 10%;
+
+    --muted: 30 10% 15%;
+    --muted-foreground: 35 15% 60%;
+
+    /* Elegant gold accent */
+    --accent: 38 85% 45%;
+    --accent-foreground: 30 10% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 20%;
+    --input: 30 15% 18%;
+    --ring: 38 80% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom hotel variables */
+    --gold: 38 80% 50%;
+    --gold-light: 40 75% 65%;
+    --gold-dark: 35 85% 35%;
+    --cream: 40 30% 92%;
+    --dark-brown: 25 20% 8%;
+    --warm-gray: 30 10% 40%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 80% 50%), hsl(35 85% 40%));
+    --gradient-dark: linear-gradient(180deg, hsl(30 10% 6%), hsl(25 15% 4%));
+    --gradient-overlay: linear-gradient(to bottom, transparent 0%, hsl(30 10% 6% / 0.7) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 4px 20px hsl(38 80% 50% / 0.15);
+    --shadow-elegant: 0 10px 40px hsl(0 0% 0% / 0.3);
+  }
+
+  .light {
+    --background: 40 30% 97%;
+    --foreground: 30 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 10% 10%;
+    --primary: 38 80% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 20% 90%;
+    --secondary-foreground: 30 10% 15%;
+    --muted: 35 15% 92%;
+    --muted-foreground: 30 10% 45%;
+    --border: 35 20% 85%;
+    --input: 35 20% 88%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .container-hotel {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-primary text-primary-foreground font-display text-sm tracking-widest uppercase transition-all duration-300 hover:bg-accent hover:shadow-lg;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center px-8 py-3 border border-primary text-primary font-display text-sm tracking-widest uppercase transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .divider-gold {
+    @apply w-16 h-0.5 bg-primary mx-auto;
+  }
+
+  .image-overlay {
+    @apply relative after:absolute after:inset-0 after:bg-gradient-to-t after:from-background/80 after:to-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
